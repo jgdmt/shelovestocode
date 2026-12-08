@@ -284,12 +284,8 @@ export default {
             ],
             files: {
                 "index.html": {
-                    hidden: true,
-                    starter: PAGE(LINK, "    <div>\n        <img class='gem' src='/images/gems/emerald.png'>\n        <img class='gem' src='/images/gems/diamond.png'>\n        <img class='gem' src='/images/gems/sapphire.png'>\n        <img id='profile-picture' src='/images/gabbro.webp'>\n        <h1>Gabbro</h1>\n        <p class='job'>Chill musician</p>\n        <p class='description'>I play the flute.</p>\n        <img class='gem' src='/images/gems/amethyst.png'>\n        <img class='gem' src='/images/gems/onyx.png'>\n        <img class='gem' src='/images/gems/ruby.png'>\n    </div>")
-                },
-                "card.html": {
                     readOnly: true,
-                    starter: PAGE(LINK, "    <div>\n        <img class='gem' src='emerald.png'>\n        <img class='gem' src='diamond.png'>\n        <img class='gem' src='sapphire.png'>\n        <img id='profile-picture' src='gabbro.webp'>\n        <h1>Gabbro</h1>\n        <p class='job'>Chill musician</p>\n        <p class='description'>I play the flute.</p>\n        <img class='gem' src='amethyst.png'>\n        <img class='gem' src='onyx.png'>\n        <img class='gem' src='ruby.png'>\n    </div>")
+                    starter: PAGE(LINK, "    <div>\n        <img class='gem' src='/images/gems/emerald.png'>\n        <img class='gem' src='/images/gems/diamond.png'>\n        <img class='gem' src='/images/gems/sapphire.png'>\n        <img id='profile-picture' src='/images/gabbro.webp'>\n        <h1>Gabbro</h1>\n        <p class='job'>Chill musician</p>\n        <p class='description'>I play the flute.</p>\n        <img class='gem' src='/images/gems/amethyst.png'>\n        <img class='gem' src='/images/gems/onyx.png'>\n        <img class='gem' src='/images/gems/ruby.png'>\n    </div>")
                 },
                 "style.css": { blocks: { properties: ["width", "height"]} },
                 "hidden.css": {
@@ -336,12 +332,8 @@ export default {
             ],
             files: {
                 "index.html": {
-                    hidden: true,
-                    starter: PAGE(LINK, "    <div>\n        <img class='gem' id='emerald' src='/images/gems/emerald.png'>\n        <img class='gem' id='diamond' src='/images/gems/diamond.png'>\n        <img class='gem' id='sapphire' src='/images/gems/sapphire.png'>\n        <img id='profile-picture' src='/images/gabbro.webp'>\n        <h1>Gabbro</h1>\n        <p class='job'>Chill musician</p>\n        <p class='description'>I play the flute.</p>\n        <img class='gem' id='amethyst' src='/images/gems/amethyst.png'>\n        <img class='gem' id='onyx' src='/images/gems/onyx.png'>\n        <img class='gem' id='ruby' src='/images/gems/ruby.png'>\n    </div>")
-                },
-                "card.html": {
                     readOnly: true,
-                    starter: PAGE(LINK, "    <div>\n        <img class='gem' id='emerald' src='emerald.png'>\n        <img class='gem' id='diamond' src='diamond.png'>\n        <img class='gem' id='sapphire' src='sapphire.png'>\n        <img id='profile-picture' src='gabbro.webp'>\n        <h1>Gabbro</h1>\n        <p class='job'>Chill musician</p>\n        <p class='description'>I play the flute.</p>\n        <img class='gem' id='amethyst' src='amethyst.png'>\n        <img class='gem' id='onyx' src='onyx.png'>\n        <img class='gem' id='ruby' src='ruby.png'>\n    </div>")
+                    starter: PAGE(LINK, "    <div>\n        <img class='gem' id='emerald' src='/images/gems/emerald.png'>\n        <img class='gem' id='diamond' src='/images/gems/diamond.png'>\n        <img class='gem' id='sapphire' src='/images/gems/sapphire.png'>\n        <img id='profile-picture' src='/images/gabbro.webp'>\n        <h1>Gabbro</h1>\n        <p class='job'>Chill musician</p>\n        <p class='description'>I play the flute.</p>\n        <img class='gem' id='amethyst' src='/images/gems/amethyst.png'>\n        <img class='gem' id='onyx' src='/images/gems/onyx.png'>\n        <img class='gem' id='ruby' src='/images/gems/ruby.png'>\n    </div>")
                 },
                 "style.css": { blocks: { properties: ["width", "height"]} },
                 "hidden.css": {
@@ -656,7 +648,7 @@ export default {
                 },
                 "style.css": {
                     blocks: {
-                        properties: ["display", "grid-template-columns", "grid-template-rows", "justify-content", "grid-gap", "order"],
+                        properties: ["display", "grid-template-columns", "grid-template-rows", "justify-content", "gap", "order"],
                         selectors: [".gems"]
                     }
                 },
@@ -692,7 +684,10 @@ export default {
                 }
             ],
             hints: [
-
+                {
+                    character: "archi.jpg",
+                    text: "ex7.hint0"
+                }
             ],
             files: {
                 "index.html": {
@@ -705,13 +700,13 @@ export default {
                 },
                 "style.css": {
                     blocks: {
-                        properties: ["display", "grid-template-columns", "grid-template-rows", "justify-content", "grid-gap", "order"],
+                        properties: ["display", "grid-template-columns", "grid-template-rows", "justify-content", "gap", "order"],
                         selectors: [".gems"]
                     }
                 },
                 "hidden.css": {
                     hidden: true,
-                    starter: "body { position: relative; }\n.cards { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; grid-gap: 10px; position: absolute; z-index: -1; top: 0; left: 0; right: 0; }\n .card { border: black solid 2px; text-align: center; width: 160px; height: 160px; display: flex; flex-direction: column; align-items: center; }\n.card-2 { margin: 2px; width: 160px; height: 160px; }\n.gem-slot { border: black 1px dotted; height: 64px; width: 64px; }\nimg { height: 64px; width: 64px; }\n p { font-weight: bold; }\n .gems { position: absolute; top: 0; right: 0; left: 0; }\n.gems div { display: flex; justify-content: center; width: 160px; }\n .gems div div { width: 64px; display: flex; justify-content: center; }\n .c-emerald p { color: green; }\n.c-ruby p { color: red }\n.c-sapphire p { color: blue }\n.c-opal p { color: pink; }\n.c-diamond p { color: gray; }\n.c-amethyst p { color: purple; }\n.c-topaz p { color: orange; }"
+                    starter: "body { position: relative; }\n.cards { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 10px; position: absolute; z-index: -1; top: 0; left: 0; right: 0; }\n .card { border: black solid 2px; text-align: center; width: 160px; height: 160px; display: flex; flex-direction: column; align-items: center; }\n.card-2 { margin: 2px; width: 160px; height: 160px; }\n.gem-slot { border: black 1px dotted; height: 64px; width: 64px; }\nimg { height: 64px; width: 64px; }\n p { font-weight: bold; }\n .gems { position: absolute; top: 0; right: 0; left: 0; }\n.gems div { display: flex; justify-content: center; width: 160px; }\n .gems div div { width: 64px; display: flex; justify-content: center; }\n .c-emerald p { color: green; }\n.c-ruby p { color: red }\n.c-sapphire p { color: blue }\n.c-opal p { color: pink; }\n.c-diamond p { color: gray; }\n.c-amethyst p { color: purple; }\n.c-topaz p { color: orange; }"
                 }
             },
             checks: [
@@ -744,27 +739,32 @@ export default {
                 }
             ],
             hints: [
-
+                {
+                    character: "archi.jpg",
+                    text: "ex8.hint0"
+                },
+                {
+                    character: "archi.jpg",
+                    text: "ex8.hint1"
+                }
             ],
             files: {
                 "index.html": {
                     hidden: true,
-                    starter: PAGE(LINK, "<div class='gems'> <div class='card-2' id='opal'><img src='/images/gems/opal.png'></div> <div class='card-2' id='diamond'><img src='/images/gems/diamond.png'></div> <div class='card-2' id='amethyst'><img src='/images/gems/amethyst.png'></div> <div class='card-2' id='onyx'><img src='/images/gems/onyx.png'></div> <div class='card-2' id='topaz'><img src='/images/gems/topaz.png'></div> <div class='card-2' id='sapphire'><img src='/images/gems/sapphire.png'></div> <div class='card-2' id='emerald'><img src='/images/gems/emerald.png'></div> <div class='card-2' id='ruby'><img src='/images/gems/ruby.png'></div> </div> <div class='cards'> <div class='card c-opal'><div class='gem-slot'></div><p>Opal</p><i>Mineraloid</i><i>SiO<sub>2</sub>·nH<sub>2</sub>O</i></div> <div class='card c-diamond'><div class='gem-slot'></div><p>Diamond</p><i>Native mineral</i><i>C<sub> </sub></i></div> <div class='card c-amethyst'><div class='gem-slot'></div><p>Amethyst</p><i>Tectosilicate mineral</i><i>SiO<sub>2</sub></i></div> <div class='card c-onyx'><div class='gem-slot'></div><p>Onyx</p><i>Tectosilicate mineral</i><i>SiO<sub>2</sub></i></div> <div class='card c-topaz'><div class='gem-slot'></div><p>Topaz</p><i>Nesosilicate</i><i>Al<sub>2</sub>SiO<sub>4</sub>(F, OH)<sub>2</sub></i></div> <div class='card c-sapphire'><div class='gem-slot'></div><p>Sapphire</p><i>Oxide mineral</i><i>Al<sub>2</sub>O<sub>3</sub></i></div> <div class='card c-emerald'><div class='gem-slot'></div><p>Emerald</p><i>Beryl variety</i><i>Be<sub>3</sub>Al<sub>2</sub>(SiO<sub>3</sub>)<sub>6</sub></i></div> <div class='card c-ruby'><div class='gem-slot'></div><p>Ruby</p><i>Oxide mineral</i><i>Al<sub>2</sub>O<sub>3</sub>:Cr</i></div> </div>")
-                },
+                    starter: PAGE(LINK, "<!DOCTYPE html><html><head><link rel='stylesheet' href='style.css'></head><body><div class='gems'><div class='card-2' id='diamond'>    <div>        <img src='/images/gems/diamond.png'>    </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div><div class='card-2' id='opal'>    <div>    <img src='/images/gems/opal.png'>                </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div><div class='card-2' id='topaz'>    <div>    <img src='/images/gems/topaz.png'>    </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div><div class='card-2' id='amethyst'>    <div>    <img src='/images/gems/amethyst.png'>    </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div><div class='card-2' id='ruby'>    <div>    <img src='/images/gems/ruby.png'>    </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div><div class='card-2' id='emerald'>    <div>    <img src='/images/gems/emerald.png'>    </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div><div class='card-2' id='sapphire'>    <div>    <img src='/images/gems/sapphire.png'>    </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div><div class='card-2' id='onyx'>    <div>    <img src='/images/gems/onyx.png'>    </div>    <p>Test</p>    <i>Test</i>    <i>A<sub>0</sub></i></div></div><div class='cards'><div class='card c-opal'><div class='gem-slot'></div><p>Opal</p><i>Mineraloid</i><i>SiO<sub>2</sub>·nH<sub>2</sub>O</i></div><div class='card c-topaz'><div class='gem-slot'></div><p>Topaz</p><i>Nesosilicate</i><i>Al<sub>2</sub>SiO<sub>4</sub>(F, OH)<sub>2</sub></i></div><div class='card c-amethyst'><div class='gem-slot'></div><p>Amethyst</p><i>Tectosilicate mineral</i><i>SiO<sub>2</sub></i></div><div class='card c-ruby'><div class='gem-slot'></div><p>Ruby</p><i>Oxide mineral</i><i>Al<sub>2</sub>O<sub>3</sub>:Cr</i></div><div class='card c-emerald'><div class='gem-slot'></div><p>Emerald</p><i>Beryl variety</i><i>Be<sub>3</sub>Al<sub>2</sub>(SiO<sub>3</sub>)<sub>6</sub></i></div><div class='card c-sapphire'><div class='gem-slot'></div><p>Sapphire</p><i>Oxide mineral</i><i>Al<sub>2</sub>O<sub>3</sub></i></div><div class='card c-onyx'><div class='gem-slot'></div><p>Onyx</p><i>Tectosilicate mineral</i><i>SiO<sub>2</sub></i></div><div class='card c-diamond'><div class='gem-slot'></div><p>Diamond</p><i>Native mineral</i><i>C</i></div></div></body></html>")                },
                 "gems.html": {
                     readOnly: true,
-                    starter: PAGE(LINK, "    <div class='gems'>\n        <img id='opal' src='/images/gems/opal.png'>\n        <img id='diamond' src='/images/gems/diamond.png'>\n        <img id='amethyst' src='/images/gems/amethyst.png'>\n        <img id='onyx' src='/images/gems/onyx.png'>\n        <img id='topaz' src='/images/gems/topaz.png'>\n        <img id='sapphire' src='/images/gems/sapphire.png'>\n        <img id='emerald' src='/images/gems/emerald.png'>\n        <img id='ruby' src='/images/gems/ruby.png'>\n    </div>")
+                    starter: PAGE(LINK, "    <div class='gems'>\n        <img id='diamond' src='/images/gems/diamond.png'>\n        <img id='opal' src='/images/gems/opal.png'>\n        <img id='topaz' src='/images/gems/topaz.png'>\n        <img id='amethyst' src='/images/gems/amethyst.png'>\n        <img id='ruby' src='/images/gems/ruby.png'>\n        <img id='emerald' src='/images/gems/emerald.png'>\n        <img id='sapphire' src='/images/gems/sapphire.png'>\n        <img id='onyx' src='/images/gems/onyx.png'>\n    </div>")
                 },
                 "style.css": {
                     blocks: {
-                        properties: ["display", "grid-template-columns", "grid-template-rows", "justify-content", "grid-gap", "order"],
-                        selectors: [".gems"]
+                        properties: ["display", "grid-template-columns", "grid-template-rows", "justify-content", "gap", "order"],
+                        selectors: [".gems", "#diamond", "#opal", "#topaz", "#amethyst", "#ruby", "#emerald", "#sapphire", "#onyx"]
                     }
                 },
                 "hidden.css": {
                     hidden: true,
-                    starter: "body { position: relative; }\n.cards { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto auto auto; justify-content: center; grid-gap: 10px; position: absolute; z-index: -1; top: 0; left: 0; right: 0; }\n .card { border: black solid 2px; text-align: center; width: 160px; height: 160px; display: flex; flex-direction: column; align-items: center; }\n.card-2 { margin: 2px; width: 160px; height: 160px; }\n.gem-slot { border: black 1px dotted; height: 64px; width: 64px; }\nimg { height: 64px; width: 64px; }\n p { font-weight: bold; }\n .gems { position: absolute; top: 0; right: 0; left: 0; }\n.gems div { display: flex; justify-content: center; width: 160px; }\n .gems div div { width: 64px; display: flex; justify-content: center; }\n .c-emerald p { color: green; }\n.c-ruby p { color: red }\n.c-sapphire p { color: blue }\n.c-opal p { color: pink; }\n.c-diamond p { color: gray; }\n.c-amethyst p { color: purple; }\n.c-topaz p { color: orange; }\n.c-opal { order: 8; }"
-                }
+                    starter: "body {position: relative;}.cards {display: grid;grid-template-columns: auto auto auto;grid-template-rows: 25% 50% 25%;height: 800px;justify-content: center;gap: 10px;position: absolute;z-index: -1;top: 0;left: 0;right: 0;}.card {border: black solid 2px;text-align: center;display: flex;width: 160px;flex-direction: column;align-items: center;justify-content: center;}.card-2 {margin: 2px;display: flex;flex-direction: column;align-items: center;text-align: center;justify-content: center;width: 160px;}.gem-slot {border: black 1px dotted;height: 64px;width: 64px;}img {height: 64px;width: 64px;}p {font-weight: bold;}.gems {position: absolute;top: 0;left: 0;right: 0;}.gems p {opacity: 0;}.gems i {opacity: 0;}.gems div {display: flex;justify-content: center;}.gems div div {width: 64px;display: flex;justify-content: center;}.c-emerald p {color: green;}.c-ruby p {color: red;}.c-sapphire p {color: blue;}.c-opal p {color: pink;}.c-diamond p {color: gray;}.c-amethyst p {color: purple;}.c-topaz p {color: orange;}"                }
             },
             checks: [
                 {
@@ -818,14 +818,18 @@ export default {
                 }
             ],
             hints: [
-
+                {
+                    character: "archi.jpg",
+                    text: "ex9.hint0"
+                }
             ],
             files: {
                 "index.html": {
-                    // readOnly: true,
-                    // starter: PAGE(LINK, "    ")
+                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "img", "input", "label", "p", "summary"], attributes: true }
                 },
-                "style.css": { properties: ["width", "height", "display"] },
+                "style.css": { 
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "justify-content", "margin", "padding", "text-align"] }
+                 },
                 // "setup.css": { hidden: false }
             },
             checks: [
@@ -879,11 +883,11 @@ export default {
             ],
             files: {
                 "index.html": {
-                    // readOnly: true,
-                    // starter: PAGE(LINK, "    ")
+                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "summary"], attributes: true }
                 },
-                "style.css": { properties: ["width", "height", "display"] },
-                // "setup.css": { hidden: false }
+                "style.css": { 
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "justify-content", "margin", "padding", "text-align"] }
+                 },
             },
             checks: [
                 {
@@ -933,15 +937,19 @@ export default {
                 }
             ],
             hints: [
-
+                {
+                    character: "archi.jpg",
+                    text: "ex11.hint0"
+                }
             ],
             files: {
                 "index.html": {
+                    blocks: { palette: ["button", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "summary"], attributes: true },
                     solution: PAGE(LINK, "<h2>Example 1</h2> <div id='ex_1'> <div>Monday</div> <div>10h-18h</div> <div>Tuesday</div> <div>11h-21h</div> <div>Wednesday</div> <div>13h-14h</div> <div>Thursday</div> <div>19h-23h</div> <div>Friday</div> <div>1h-6h</div> <div>Saturday</div> <div>2h-23h59</div> <div>Sunday</div> <div>Closed</div> </div> <h2>Example 2</h2> <div id='ex_2'> <div>Monday</div> <div>Tuesday</div> <div>Wednesday</div> <div>Thursday</div> <div>Friday</div> <div>Saturday</div> <div>Sunday</div> <div>10h-18h</div> <div>11h-21h</div> <div>13h-14h</div> <div>19h-23h</div> <div>1h-6h</div> <div>2h-23h59</div> <div>Closed</div> </div>")
                 },
                 "style.css": {
                     solution: "#ex_1 {display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto auto auto auto auto auto; } #ex_1 div { border: 1px solid black; background-color: #d4def7; padding: 10px; } #ex_2 { display: grid; grid-template-columns: auto auto auto auto auto auto auto; grid-template-rows: auto auto; } #ex_2 div { border: 1px solid black; background-color: #d4def7; padding: 10px; }",
-                    properties: ["width", "height", "display"]
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
                 },
                 // "setup.css": { hidden: false }
             },
@@ -1032,18 +1040,20 @@ export default {
                 }
             ],
             hints: [
-
+                {
+                    character: "archi.jpg",
+                    text: "ex12.hint0"
+                }
             ],
             files: {
                 "index.html": {
+                    blocks: { palette: ["button", "br", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
                     solution: PAGE(LINK, '<form><label for="user">Username:</label><input id="user"><br><br><label for="complaint-type">type of complaint:</label><select id="complaint-type">    <option selected disabled></option>    <option>my package was lost</option>    <option>i want a refund</option>    <option>the service is lacking</option>    <option>i did not find what i was looking for</option>    <option>the price is too high</option></select><br><br><label for="proof">Proof:</label><input type="file"><br><br><label for="satisfaction-level">Level of satisfaction:</label><input id="satisfaction-level" type="range"><br><br><label for="money">amount of money requested: </label><input id="money" type="number" min=0 max=10 step=0.0001 value=0><br><br><label for="reason">tell us more about your complaint:</label><br><textarea id="reason"></textarea><br><br><div class="stage">    <div class="left"></div>    <div class="right"></div>    <button class="complaint-btn" type="button" tabindex="-1">Submit</button></div></form>')
-                    // starter: PAGE(LINK, "    ")
                 },
                 "style.css": {
                     solution: ".stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 50px; } .complaint-btn { width: 60px; position: absolute; left: 5%; right: 5%; transform: translate(-50%, -50%); pointer-events: none; transition: left .25s; } .left:hover ~ .complaint-btn { left: 80% } .right:hover ~ .complaint-btn { left: 20% }",
-                    properties: ["width", "height", "display"]
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
                 },
-                // "setup.css": { hidden: false }
             },
             checks: [
                 {
@@ -1119,19 +1129,33 @@ export default {
                 }
             ],
             hints: [
+                {
+                    character: "archi.jpg",
+                    text: "ex13.hint0"
+                },
+                {
+                    character: "archi.jpg",
+                    text: "ex13.hint1"
+                },
+                {
+                    character: "archi.jpg",
+                    text: "ex13.hint2"
+                },
 
+                {
+                    character: "archi.jpg",
+                    text: "ex13.hint3"
+                }
             ],
             files: {
                 "index.html": {
-                    // readOnly: true,
-                    // starter: PAGE(LINK, "    ")
+                    blocks: { palette: ["a", "button", "br", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
                     solution: PAGE(LINK, '<div class="reward_ad"><div style="display: flex; justify-content: end; margin: 0px;"><button class="ad-btn">x</button></div><h2 style="margin-top: 0px">CONGRATULATIONS YOU ARE OUR WINNER!</h2><p>Choose one of the following rewards!</p><div id="rewards_chest"><a class="bundle" href="https://fr.wikipedia.org/wiki/Nordlandshest"><img class="chest" src="/images/chest_closed.png"><img class="reward" src="/images/feather.png"></a><a class="bundle" href="https://en.wikipedia.org/wiki/First-class_cricket"><img class="chest" src="/images/chest_closed.png"> <img class="reward" src="/images/gemstone.png"></a><a class="bundle" href="https://en.wikipedia.org/wiki/Hammer"><img class="chest" src="/images/chest_closed.png"><img class="reward" src="/images/ring.png"></a></div></div>')
                 },
                 "style.css": {
                     solution: "img { width: 50px; height: 50px; } .reward_ad { border: 1px solid black; margin: 15px 0px; padding: 5px; background-color: white; } #rewards_chest { display: flex; justify-content: space-evenly; } .bundle .reward { display: none } .bundle:hover .reward { display: block } .bundle:hover .chest { display: none; } .ad-btn { background-color: #fffafa; border: none; } .ad-btn:active { background-color: red; }",
-                    properties: ["width", "height", "display"]
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "cursor", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
                 },
-                // "setup.css": { hidden: false }
             },
             checks: [
                 {
@@ -1198,11 +1222,12 @@ export default {
             ],
             files: {
                 "index.html": {
-                    // readOnly: true,
-                    // starter: PAGE(LINK, "    ")
+                    blocks: { palette: ["a", "button", "br", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
+
                 },
-                "style.css": { properties: ["width", "height", "display"] },
-                // "setup.css": { hidden: false }
+                "style.css": { 
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "cursor", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
+                },
             },
             checks: [
                 {
@@ -1210,7 +1235,7 @@ export default {
                     test: (doc) => true
                 }
             ],
-            lesson: "ex4.lesson"
+            lesson: "ex14.lesson"
         }
     ]
 }
