@@ -6,6 +6,7 @@
 //   raw           gray block for @media, comments between rules...
 //
 // config: { properties: [names] } restricts the property palette.
+// config: { selectors: [selectors] } replaces the selectors found in the HTML.
 // context.htmlSelectors() returns the tags, classes and ids of the page.
 
 import { h } from "../../ui/dom.js";
@@ -74,8 +75,11 @@ export function createCssBlocksView(host, { config = {}, context, onChange }) {
     }));
 
     function renderSelectorPalette() {
-        // <body> is always there, even when the page has no tags yet
-        const selectors = ["body", ...context.htmlSelectors().filter((selector) => selector !== "body")];
+        // config.selectors overrides the palette; otherwise the selectors come from
+        // the HTML, with <body> always there, even when the page has no tags yet
+        const selectors = Array.isArray(config.selectors)
+            ? config.selectors
+            : ["body", ...context.htmlSelectors().filter((selector) => selector !== "body")];
         selectorPalette.replaceChildren(...selectors.map((selector) =>
             selectorChip(selector, () => insert({ kind: "selector", value: selector }))));
     }

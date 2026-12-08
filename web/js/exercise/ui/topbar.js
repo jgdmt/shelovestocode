@@ -30,11 +30,12 @@ export function createTopbar(module) {
     return {
         markDone() {
             steps[ctx.ex].classList.add("done");
-            $("next-btn").removeAttribute("hidden");
-            $("run-btn").classList.remove('btn-primary');
-            $("run-btn").classList.add("btn-light")
-            $("run-btn").setAttribute("aria-disabled", "true");
-
+            if (next < len) {
+                $("next-btn").removeAttribute("hidden");
+                $("run-btn").setAttribute("aria-disabled", "true");
+                $("run-btn").classList.remove('btn-primary');
+                $("run-btn").classList.add("btn-light")
+            }
         }
     };
 }

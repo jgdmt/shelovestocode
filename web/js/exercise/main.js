@@ -40,7 +40,7 @@ function start({ module, ex }) {
     });
     const left = createLeftPanel(ex, {
         onInsert: code.insert,
-        showProperties: files.some((file) => file.language.id === "css")
+        showProperties: files.some((file) => !file.hidden && file.language.id === "css")
     });
     setupLayout();
     setupThemeToggle();

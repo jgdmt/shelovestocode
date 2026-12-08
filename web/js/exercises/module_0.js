@@ -252,7 +252,7 @@ export default {
         },
         {
             title: "ex1.title",
-            keep_code: 0,
+            keep_code: [0, 0],
             dialogues: [
                 {
                     character: "haku.jpg",
@@ -310,7 +310,7 @@ export default {
         },
         {
             title: "ex2.title",
-            keep_code: 1,
+            keep_code: [0, 1],
             dialogues: [
                 {
                     character: "jhin.jpg",
@@ -373,7 +373,7 @@ export default {
         },
         {
             title: "ex3.title",
-            keep_code: 2,
+            keep_code: [0, 2],
             mission: "ex3.mission",
             dialogues: [
                 {
@@ -477,7 +477,7 @@ export default {
         },
         {
             title: "ex4.title",
-            keep_code: 3,
+            keep_code: [0, 3],
             mission: "ex4.mission",
             dialogues: [
                 {
@@ -523,7 +523,7 @@ export default {
         },
         {
             title: "ex5.title",
-            keep_code: 4,
+            keep_code: [0, 4],
             mission: "ex5.mission",
             dialogues: [
                 {
@@ -588,7 +588,7 @@ export default {
         },
         {
             title: "ex6.title",
-            keep_code: 5,
+            keep_code: [0, 5],
             mission: "ex6.mission",
             dialogues: [
                 {
@@ -654,7 +654,7 @@ export default {
         },
         {
             title: "ex7.title",
-            keep_code: 6,
+            keep_code: [0, 6],
             mission: "ex7.mission",
             dialogues: [
                 {
@@ -715,7 +715,7 @@ export default {
         },
         {
             title: "ex8.title",
-            keep_code: 7,
+            keep_code: [0, 7],
             dialogues: [
                 {
                     character: "jhin.jpg",
@@ -795,7 +795,7 @@ export default {
         },
         {
             title: "ex9.title",
-            keep_code: 4,
+            keep_code: [0, 4],
             dialogues: [
                 {
                     character: "gabbro.webp",
@@ -872,7 +872,7 @@ export default {
         },
         {
             title: "ex10.title",
-            keep_code: 9,
+            keep_code: [0, 9],
             dialogues: [
                 {
                     character: "gabbro.webp",
@@ -975,7 +975,7 @@ export default {
         },
         {
             title: "ex11.title",
-            keep_code: 10,
+            keep_code: [0, 10],
             dialogues: [
                 {
                     character: "jhin.jpg",
@@ -1089,7 +1089,7 @@ export default {
         },
         {
             title: "ex12.title",
-            keep_code: 11,
+            keep_code: [0, 11],
             dialogues: [
                 {
                     character: "gabbro.webp",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
             title: "ex13.title",
-            keep_code: 12,
+            keep_code: [0, 12],
             dialogues: [
                 {
                     character: "gabbro.webp",
@@ -1255,7 +1255,7 @@ export default {
         },
         {
             title: "ex14.title",
-            keep_code: 13,
+            keep_code: [0, 13],
             dialogues: [
                 {
                     character: "iroh.jpg",

@@ -11,7 +11,10 @@ import { createDiagnostics } from "./diagnostics.js";
 import { createBlocksMode } from "./blocks-mode.js";
 import { ui } from "../core/i18n.js";
 
-export function createCodePanel(files, { onChange, onRun }) {
+export function createCodePanel(allFiles, { onChange, onRun }) {
+    // hidden files never reach the editor: the student can't see them
+    const files = allFiles.filter((file) => !file.hidden);
+    const hiddenFiles = allFiles.filter((file) => file.hidden);
     const byName = new Map(files.map((file) => [file.name, file]));
     let active = files[0];
 
@@ -71,6 +74,9 @@ export function createCodePanel(files, { onChange, onRun }) {
 
     return {
         insert,
-        currentCode: () => new Map(files.map((file) => [file.name, editor.getValue(file.name)]))
+        currentCode: () => new Map([
+            ...hiddenFiles.map((file) => [file.name, file.starter]),
+            ...files.map((file) => [file.name, editor.getValue(file.name)])
+        ])
     };
 }
