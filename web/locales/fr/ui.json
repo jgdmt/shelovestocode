@@ -90,7 +90,15 @@
             "border-radius": "Coins arrondis",
             "width": "Largeur de l'élément",
             "height": "Hauteur de l'élément",
-            "display": "Façon dont l'élément est disposé"
+            "display": "Façon dont l'élément est disposé",
+            "align-items": "Alignement vertical des éléments dans un conteneur flex ou grid",
+            "align-content": "Alignement vertical des lignes d'éléments quand ils passent à la ligne",
+            "flex-direction": "Direction des éléments dans un conteneur flex (ligne ou colonne)",
+            "flex-wrap": "Si les éléments passent à la ligne quand il n'y a pas assez de place",
+            "gap": "Espace entre les éléments d'un conteneur flex ou grid",
+            "grid-template-columns": "Nombre et largeur des colonnes d'une grille",
+            "grid-template-rows": "Nombre et hauteur des lignes d'une grille",
+            "justify-content": "Alignement horizontal des éléments dans un conteneur flex ou grid"
         }
     },
     "code": {

@@ -90,7 +90,15 @@
             "border-radius": "Rounded corners",
             "width": "Width of the element",
             "height": "Height of the element",
-            "display": "How the element is laid out"
+            "display": "How the element is laid out",
+            "align-items": "Vertical alignment of the items in a flex or grid container",
+            "align-content": "Vertical alignment of the lines of items when they wrap",
+            "flex-direction": "Direction of the items in a flex container (row or column)",
+            "flex-wrap": "Whether the items go to a new line when there is not enough space",
+            "gap": "Space between the items of a flex or grid container",
+            "grid-template-columns": "Number and width of the columns of a grid",
+            "grid-template-rows": "Number and height of the rows of a grid",
+            "justify-content": "Horizontal alignment of the items in a flex or grid container"
         }
     },
     "code": {

@@ -867,7 +867,7 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "img", "input", "label", "p", "summary"], attributes: true }
+                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "img", "input", "label", "li", "p", "summary", "ul"], attributes: true }
                 },
                 "style.css": { 
                     blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "justify-content", "margin", "padding", "text-align"] }
@@ -927,7 +927,7 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "summary"], attributes: true }
+                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "li", "p", "summary", "ul"], attributes: true }
                 },
                 "style.css": { 
                     blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "justify-content", "margin", "padding", "text-align"] }
@@ -987,7 +987,7 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "summary"], attributes: true },
+                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "li", "p", "summary", "ul"], attributes: true },
                     solution: PAGE(LINK, "<h2>Example 1</h2> <div id='ex_1'> <div>Monday</div> <div>10h-18h</div> <div>Tuesday</div> <div>11h-21h</div> <div>Wednesday</div> <div>13h-14h</div> <div>Thursday</div> <div>19h-23h</div> <div>Friday</div> <div>1h-6h</div> <div>Saturday</div> <div>2h-23h59</div> <div>Sunday</div> <div>Closed</div> </div> <h2>Example 2</h2> <div id='ex_2'> <div>Monday</div> <div>Tuesday</div> <div>Wednesday</div> <div>Thursday</div> <div>Friday</div> <div>Saturday</div> <div>Sunday</div> <div>10h-18h</div> <div>11h-21h</div> <div>13h-14h</div> <div>19h-23h</div> <div>1h-6h</div> <div>2h-23h59</div> <div>Closed</div> </div>")
                 },
                 "style.css": {
@@ -1120,7 +1120,7 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
+                    blocks: { palette: ["button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "li", "option", "p", "textarea", "select", "summary", "ul"], attributes: true },
                     solution: PAGE(LINK, "<form><label for='user'>ID: </label><input id='user' type='text' required size=1 placeholder='please enter your first name with your name and username'><br><br><label for='type-complaint'>Type of complaint: </label><select required id='type-complaint'><option selected disabled></option><option disabled>my package was lost</option><option disabled>i didn't find what i was looking for</option><option disabled>the price is too high</option><option disabled>the service is bad</option><option>your shop is the best</option></select><br><br><label for='range-input'>?: </label><input type='range' required id='range-input'><br><br><label for='num-input'>amount of money requested: </label><input type='number' min=0 max=10 step=0.0001 value=0 id='num-input' required><br><br><label for='textarea-input'>tell us more:</label><textarea required id='textarea-input' minlength=524288 ></textarea><br><br><label for='file-input'>Add some proof: </label><input type='file' required accept='.a'><br><br><div class='stage'><div class='left'></div><div class='right'></div><button class='complaint-btn' tabindex='-1'>Submit</button></div><input type='submit'></form>")
                 },
                 "style.css": {
@@ -1253,7 +1253,7 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["a", "button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
+                    blocks: { palette: ["a", "button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "li", "option", "p", "textarea", "select", "summary", "ul"], attributes: true },
                     solution: PAGE(LINK, '<div class="reward_ad"><div style="display: flex; justify-content: end; margin: 0px;"><button class="ad-btn">x</button></div><h2 style="margin-top: 0px">CONGRATULATIONS YOU ARE OUR WINNER!</h2><p>Choose one of the following rewards!</p><div id="rewards_chest"><a class="bundle" href="https://fr.wikipedia.org/wiki/Nordlandshest"><img class="chest" src="/images/chest_closed.png"><img class="reward" src="/images/feather.png"></a><a class="bundle" href="https://en.wikipedia.org/wiki/First-class_cricket"><img class="chest" src="/images/chest_closed.png"> <img class="reward" src="/images/gemstone.png"></a><a class="bundle" href="https://en.wikipedia.org/wiki/Hammer"><img class="chest" src="/images/chest_closed.png"><img class="reward" src="/images/ring.png"></a></div></div>')
                 },
                 "style.css": {
@@ -1326,7 +1326,7 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["a", "button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
+                    blocks: { palette: ["a", "button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "li", "option", "p", "textarea", "select", "summary", "ul"], attributes: true },
 
                 },
                 "style.css": { 

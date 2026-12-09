@@ -90,7 +90,15 @@
             "border-radius": "Afgeronde hoeken",
             "width": "Breedte van het element",
             "height": "Hoogte van het element",
-            "display": "Hoe het element geplaatst wordt"
+            "display": "Hoe het element geplaatst wordt",
+            "align-items": "Verticale uitlijning van de items in een flex- of gridcontainer",
+            "align-content": "Verticale uitlijning van de regels items wanneer ze naar een nieuwe regel gaan",
+            "flex-direction": "Richting van de items in een flexcontainer (rij of kolom)",
+            "flex-wrap": "Of de items naar een nieuwe regel gaan als er niet genoeg plaats is",
+            "gap": "Ruimte tussen de items van een flex- of gridcontainer",
+            "grid-template-columns": "Aantal en breedte van de kolommen van een grid",
+            "grid-template-rows": "Aantal en hoogte van de rijen van een grid",
+            "justify-content": "Horizontale uitlijning van de items in een flex- of gridcontainer"
         }
     },
     "code": {
