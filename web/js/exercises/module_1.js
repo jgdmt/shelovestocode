@@ -190,7 +190,7 @@ function colorValue(doc, value) {
     return probe.style.color ? color : "";
 }
 
-// Caption of a form field: its <label> (for=... or around the field), or else a free <label> next to it.
+// Caption of a form field (any text, even "?"): its <label> (for=... or around the field), or else a free <label> next to it.
 function captionOf(field) {
     const labels = [...(field.labels ?? [])];
     if (labels.length === 0) {
@@ -201,7 +201,7 @@ function captionOf(field) {
         if (free)
             labels.push(free);
     }
-    return words(labels.map((label) => label.textContent).join(" "));
+    return norm(labels.map((label) => label.textContent).join(" "));
 }
 
 // Fields to fill in a form (not the buttons).
@@ -209,6 +209,12 @@ const formFields = (form) => [...(form?.querySelectorAll("input, select, textare
     .filter((field) => !/^(hidden|submit|button|reset|image)$/i.test(field.type));
 
 const formButtons = (form) => [...(form?.querySelectorAll("button, input[type='submit' i], input[type='button' i]") ?? [])];
+
+// Elements of the form of the "Complaints" section (ex12), e.g. complaintFields(doc, "select").
+const complaintFields = (doc, selector) => [...(sectionTitled(doc, "complaints")?.querySelector("form")?.querySelectorAll(selector) ?? [])];
+
+// Value of an attribute, "" when it is missing.
+const attr = (el, name) => (el.getAttribute(name) ?? "").trim();
 
 // --- Opening hours (ex11) ----------------------------------------------------
 
@@ -247,6 +253,42 @@ const lined = (cells) => {
     const same = (side) => boxes.every((box) => Math.abs(box[side] - boxes[0][side]) <= 2);
     return boxes.length > 0 && boxes.every((box) => box.width > 0) && (same("left") || same("top"));
 };
+
+// --- Video (ex10) ----------------------------------------------------------------
+
+const VIDEO_FILE = /\.(mp4|webm|ogg|ogv|mov)$/i;
+
+// A link that plays inside an <iframe>: the embed link of a video site (a normal
+// "watch" link is refused by the site), or a video file.
+function isEmbedLink(link) {
+    let url;
+    try {
+        url = new URL(link);
+    } catch {
+        return false;
+    }
+    if (!/^https?:$/.test(url.protocol))
+        return false;
+    const host = url.hostname.replace(/^(www\.|m\.)/, "");
+    const path = url.pathname;
+    if (host === "youtube.com" || host === "youtube-nocookie.com")
+        return /^\/embed\/[\w-]+/.test(path);              // https://www.youtube.com/embed/dQw4w9WgXcQ
+    if (host === "player.vimeo.com")
+        return /^\/video\/\d+/.test(path);                  // https://player.vimeo.com/video/76979871
+    if (host === "dailymotion.com" || host === "geo.dailymotion.com")
+        return /^\/(embed\/video\/\w+|player)/.test(path);
+    return VIDEO_FILE.test(path);
+}
+
+// Video file of a <video>: its src, or the src of one of its <source>.
+const videoSources = (video) => [video.getAttribute("src"), ...[...video.querySelectorAll("source")].map((source) => source.getAttribute("src"))]
+    .filter((src) => src && src.trim());
+
+// The videos of the "Who" section that actually play: <iframe src="[embed link]"> or <video src="...">.
+const workingVideos = (doc) => [...(sectionTitled(doc, "who")?.querySelectorAll("iframe, video") ?? [])].filter((video) =>
+    video.tagName === "IFRAME"
+        ? isEmbedLink((video.getAttribute("src") || "").trim())
+        : videoSources(video).some((src) => isEmbedLink(new URL(src.trim(), "https://example.org/").href)));
 
 // --- Ad banner (ex13) ----------------------------------------------------------
 
@@ -385,8 +427,8 @@ export default {
             files: {
                 "index.html": {
                     blocks: { palette: [], attributes: true },
-                    starter: PAGE(LINK, "    <div>\n        <img src='/images/iroh.jpg'>\n        <h1>Iroh</h1>\n        <p>An old man</p>\n        <p>I drink tea.</p>\n    </div>\n    <div>\n        <img src='/images/haku.jpg'>\n        <h1>Haku</h1>\n        <p>A dragon</p>\n        <p>Grrr.</p>\n    </div>\n    <div>\n        <img src='/images/jhin.jpg'>\n        <h1>Jhin</h1>\n        <p>???</p>\n        <p>:)</p>\n    </div>"),
-                    solution: PAGE(LINK, "<div class='card' id='iroh'><img src='/images/iroh.jpg'><h1>Iroh</h1><p class='work'>An old man</p><p class='who'>I drink tea.</p></div><div class='card' id='haku'><img src='/images/haku.jpg'><h1>Haku</h1><p class='work'>A dragon</p><p class='who'>Grrr.</p></div><div class='card' id='jhin'><img src='/images/jhin.jpg'><h1>Jhin</h1><p class='work'>???</p><p class='who'>:)</p></div>")
+                    starter: PAGE(LINK, "    <div>\n        <img src='/images/iroh.jpg'>\n        <h1>Iroh</h1>\n        <p>An old man</p>\n        <p>I drink tea.</p>\n    </div>\n    <div>\n        <img src='/images/haku.jpg'>\n        <h1>Haku</h1>\n        <p>A dragon</p>\n        <p>Grrr.</p>\n    </div>\n    <div>\n        <img src='/images/jhin.jpg'>\n        <h1>Jhin</h1>\n        <p>????</p>\n        <p>4</p>\n    </div>"),
+                    solution: PAGE(LINK, "<div class='card' id='iroh'><img src='/images/iroh.jpg'><h1>Iroh</h1><p class='work'>An old man</p><p class='who'>I drink tea.</p></div><div class='card' id='haku'><img src='/images/haku.jpg'><h1>Haku</h1><p class='work'>A dragon</p><p class='who'>Grrr.</p></div><div class='card' id='jhin'><img src='/images/jhin.jpg'><h1>Jhin</h1><p class='work'>????</p><p class='who'>4</p></div>")
                 },
                 "style.css": {
                     readOnly: true,
@@ -764,7 +806,7 @@ export default {
                 },
                 "hidden.css": {
                     hidden: true,
-                    starter: "body {position: relative;}.cards {display: grid;grid-template-columns: auto auto auto;grid-template-rows: 25% 50% 25%;height: 800px;justify-content: center;gap: 10px;position: absolute;z-index: -1;top: 0;left: 0;right: 0;}.card {border: black solid 2px;text-align: center;display: flex;width: 160px;flex-direction: column;align-items: center;justify-content: center;}.card-2 {margin: 2px;display: flex;flex-direction: column;align-items: center;text-align: center;justify-content: center;width: 160px;}.gem-slot {border: black 1px dotted;height: 64px;width: 64px;}img {height: 64px;width: 64px;}p {font-weight: bold;}.gems {position: absolute;top: 0;left: 0;right: 0;}.gems p {opacity: 0;}.gems i {opacity: 0;}.gems div {display: flex;justify-content: center;}.gems div div {width: 64px;display: flex;justify-content: center;}.c-emerald p {color: green;}.c-ruby p {color: red;}.c-sapphire p {color: blue;}.c-opal p {color: pink;}.c-diamond p {color: gray;}.c-amethyst p {color: purple;}.c-topaz p {color: orange;}"                }
+                    starter: ".gems { height: 800px; } body {position: relative;}.cards {display: grid;grid-template-columns: auto auto auto;grid-template-rows: 25% 50% 25%;height: 800px;justify-content: center;gap: 10px;position: absolute;z-index: -1;top: 0;left: 0;right: 0;}.card {border: black solid 2px;text-align: center;display: flex;width: 160px;flex-direction: column;align-items: center;justify-content: center;}.card-2 {margin: 2px;display: flex;flex-direction: column;align-items: center;text-align: center;justify-content: center;width: 160px;}.gem-slot {border: black 1px dotted;height: 64px;width: 64px;}img {height: 64px;width: 64px;}p {font-weight: bold;}.gems {position: absolute;top: 0;left: 0;right: 0;}.gems p {opacity: 0;}.gems i {opacity: 0;}.gems div {display: flex;justify-content: center;}.gems div div {width: 64px;display: flex;justify-content: center;}.c-emerald p {color: green;}.c-ruby p {color: red;}.c-sapphire p {color: blue;}.c-opal p {color: pink;}.c-diamond p {color: gray;}.c-amethyst p {color: purple;}.c-topaz p {color: orange;}"                }
             },
             checks: [
                 {
@@ -830,7 +872,6 @@ export default {
                 "style.css": { 
                     blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "justify-content", "margin", "padding", "text-align"] }
                  },
-                // "setup.css": { hidden: false }
             },
             checks: [
                 {
@@ -879,7 +920,10 @@ export default {
                 }
             ],
             hints: [
-
+                {
+                    character: "archi.jpg",
+                    text: "ex10.hint0"
+                }
             ],
             files: {
                 "index.html": {
@@ -901,12 +945,11 @@ export default {
                 },
                 {
                     label: "ex10.check1",
-                    test: (doc) => !!sectionTitled(doc, "who")?.querySelector("iframe, video")
+                    test: (doc) => workingVideos(doc).length > 0
                 },
                 {
                     label: "ex10.check2",
-                    test: (doc) => [...(sectionTitled(doc, "who")?.querySelectorAll("iframe, video") ?? [])].some((video) =>
-                        hasSize(video, 550, 320))
+                    test: (doc) => workingVideos(doc).some((video) => hasSize(video, 550, 320))
                 }
             ],
             lesson: "ex10.lesson"
@@ -944,12 +987,12 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["button", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "summary"], attributes: true },
+                    blocks: { palette: ["button", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "summary"], attributes: true },
                     solution: PAGE(LINK, "<h2>Example 1</h2> <div id='ex_1'> <div>Monday</div> <div>10h-18h</div> <div>Tuesday</div> <div>11h-21h</div> <div>Wednesday</div> <div>13h-14h</div> <div>Thursday</div> <div>19h-23h</div> <div>Friday</div> <div>1h-6h</div> <div>Saturday</div> <div>2h-23h59</div> <div>Sunday</div> <div>Closed</div> </div> <h2>Example 2</h2> <div id='ex_2'> <div>Monday</div> <div>Tuesday</div> <div>Wednesday</div> <div>Thursday</div> <div>Friday</div> <div>Saturday</div> <div>Sunday</div> <div>10h-18h</div> <div>11h-21h</div> <div>13h-14h</div> <div>19h-23h</div> <div>1h-6h</div> <div>2h-23h59</div> <div>Closed</div> </div>")
                 },
                 "style.css": {
                     solution: "#ex_1 {display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto auto auto auto auto auto; } #ex_1 div { border: 1px solid black; background-color: #d4def7; padding: 10px; } #ex_2 { display: grid; grid-template-columns: auto auto auto auto auto auto auto; grid-template-rows: auto auto; } #ex_2 div { border: 1px solid black; background-color: #d4def7; padding: 10px; }",
-                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "display", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
                 },
                 // "setup.css": { hidden: false }
             },
@@ -1036,7 +1079,37 @@ export default {
                     text: "ex12.dialogue6"
                 },
                 {
+                    name: "Iroh",
+                    character: "iroh.jpg",
                     text: "ex12.dialogue7"
+                },
+                {
+                    name: "Jhin",
+                    character: "jhin.jpg",
+                    text: "ex12.dialogue8"
+                },
+                {
+                    name: "Gabbro",
+                    character: "gabbro.webp",
+                    text: "ex12.dialogue9"
+                },
+                {
+                    name: "Iroh",
+                    character: "iroh.jpg",
+                    text: "ex12.dialogue10"
+                },
+                {
+                    name: "Jhin",
+                    character: "jhin.jpg",
+                    text: "ex12.dialogue11"
+                },
+                {
+                    name: "Haku",
+                    character: "haku.jpg",
+                    text: "ex12.dialogue12"
+                },
+                {
+                    text: "ex12.dialogue13"
                 }
             ],
             hints: [
@@ -1047,12 +1120,12 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["button", "br", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
-                    solution: PAGE(LINK, '<form><label for="user">Username:</label><input id="user"><br><br><label for="complaint-type">type of complaint:</label><select id="complaint-type">    <option selected disabled></option>    <option>my package was lost</option>    <option>i want a refund</option>    <option>the service is lacking</option>    <option>i did not find what i was looking for</option>    <option>the price is too high</option></select><br><br><label for="proof">Proof:</label><input type="file"><br><br><label for="satisfaction-level">Level of satisfaction:</label><input id="satisfaction-level" type="range"><br><br><label for="money">amount of money requested: </label><input id="money" type="number" min=0 max=10 step=0.0001 value=0><br><br><label for="reason">tell us more about your complaint:</label><br><textarea id="reason"></textarea><br><br><div class="stage">    <div class="left"></div>    <div class="right"></div>    <button class="complaint-btn" type="button" tabindex="-1">Submit</button></div></form>')
+                    blocks: { palette: ["button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
+                    solution: PAGE(LINK, "<form><label for='user'>ID: </label><input id='user' type='text' required size=1 placeholder='please enter your first name with your name and username'><br><br><label for='type-complaint'>Type of complaint: </label><select required id='type-complaint'><option selected disabled></option><option disabled>my package was lost</option><option disabled>i didn't find what i was looking for</option><option disabled>the price is too high</option><option disabled>the service is bad</option><option>your shop is the best</option></select><br><br><label for='range-input'>?: </label><input type='range' required id='range-input'><br><br><label for='num-input'>amount of money requested: </label><input type='number' min=0 max=10 step=0.0001 value=0 id='num-input' required><br><br><label for='textarea-input'>tell us more:</label><textarea required id='textarea-input' minlength=524288 ></textarea><br><br><label for='file-input'>Add some proof: </label><input type='file' required accept='.a'><br><br><div class='stage'><div class='left'></div><div class='right'></div><button class='complaint-btn' tabindex='-1'>Submit</button></div><input type='submit'></form>")
                 },
                 "style.css": {
                     solution: ".stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 50px; } .complaint-btn { width: 60px; position: absolute; left: 5%; right: 5%; transform: translate(-50%, -50%); pointer-events: none; transition: left .25s; } .left:hover ~ .complaint-btn { left: 80% } .right:hover ~ .complaint-btn { left: 20% }",
-                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "display", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
                 },
             },
             checks: [
@@ -1074,10 +1147,41 @@ export default {
                 },
                 {
                     label: "ex12.check3",
-                    test: (doc) => formFields(sectionTitled(doc, "complaints")?.querySelector("form")).length >= 7
+                    // <input type="text" size="1" required>
+                    test: (doc) => complaintFields(doc, "input").some((input) => input.type === "text" && attr(input, "size") === "1" && input.required)
                 },
                 {
                     label: "ex12.check4",
+                    // <select required> with at least 3 <option>, 2 of them disabled
+                    test: (doc) => complaintFields(doc, "select").some((select) => {
+                        if (!select.required)
+                            return false;
+                        const options = [...select.querySelectorAll("option")];
+                        return options.length >= 3 && options.filter((option) => option.hasAttribute("disabled")).length >= 2;
+                    })
+                },
+                {
+                    label: "ex12.check5",
+                    // <input type="range" required>
+                    test: (doc) => complaintFields(doc, "input").some((input) => input.type === "range" && input.hasAttribute("required"))
+                },
+                {
+                    label: "ex12.check6",
+                    // <input type="number" max="..." step="..." required>
+                    test: (doc) => complaintFields(doc, "input").some((input) => input.type === "number" && attr(input, "max") !== "" && attr(input, "step") !== "" && input.required)
+                },
+                {
+                    label: "ex12.check7",
+                    // <textarea minlength="100000" required> (or more)
+                    test: (doc) => complaintFields(doc, "textarea").some((textarea) => Number(attr(textarea, "minlength")) >= 100000 && textarea.required)
+                },
+                {
+                    label: "ex12.check8",
+                    // <input type="file" accept="..." required>
+                    test: (doc) => complaintFields(doc, "input").some((input) => input.type === "file" && attr(input, "accept") !== "" && input.required)
+                },
+                {
+                    label: "ex12.check9",
                     bonus: true,
                     test: (doc) => {
                         // a ":hover" rule moves the button: ".left:hover ~ .btn { left: 80%; }"
@@ -1149,12 +1253,12 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["a", "button", "br", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
+                    blocks: { palette: ["a", "button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
                     solution: PAGE(LINK, '<div class="reward_ad"><div style="display: flex; justify-content: end; margin: 0px;"><button class="ad-btn">x</button></div><h2 style="margin-top: 0px">CONGRATULATIONS YOU ARE OUR WINNER!</h2><p>Choose one of the following rewards!</p><div id="rewards_chest"><a class="bundle" href="https://fr.wikipedia.org/wiki/Nordlandshest"><img class="chest" src="/images/chest_closed.png"><img class="reward" src="/images/feather.png"></a><a class="bundle" href="https://en.wikipedia.org/wiki/First-class_cricket"><img class="chest" src="/images/chest_closed.png"> <img class="reward" src="/images/gemstone.png"></a><a class="bundle" href="https://en.wikipedia.org/wiki/Hammer"><img class="chest" src="/images/chest_closed.png"><img class="reward" src="/images/ring.png"></a></div></div>')
                 },
                 "style.css": {
                     solution: "img { width: 50px; height: 50px; } .reward_ad { border: 1px solid black; margin: 15px 0px; padding: 5px; background-color: white; } #rewards_chest { display: flex; justify-content: space-evenly; } .bundle .reward { display: none } .bundle:hover .reward { display: block } .bundle:hover .chest { display: none; } .ad-btn { background-color: #fffafa; border: none; } .ad-btn:active { background-color: red; }",
-                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "cursor", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "cursor", "display", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
                 },
             },
             checks: [
@@ -1222,11 +1326,11 @@ export default {
             ],
             files: {
                 "index.html": {
-                    blocks: { palette: ["a", "button", "br", "details", "display", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
+                    blocks: { palette: ["a", "button", "br", "details", "div", "form", "h1", "h2", "h3", "iframe", "img", "input", "label", "p", "textarea", "summary"], attributes: true },
 
                 },
                 "style.css": { 
-                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "cursor", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
+                    blocks: { properties: ["align-items", "background-color", "background-image", "border", "border-radius", "color", "cursor", "display", "font-style", "font-weight", "grid-template-columns", "grid-template-rows", "justify-content", "margin", "padding", "text-align"] }
                 },
             },
             checks: [
